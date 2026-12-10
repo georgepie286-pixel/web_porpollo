@@ -1,11 +1,1175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SERVICE DOSSIER | SGT GEORGE PIE PN(M) — Philippine Marine Corps</title>
+    
+    <!-- Google Fonts: Chakra Petch (Tactical Display), JetBrains Mono (Coordinates/Telemetry), Inter (Readable Copy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration for Philippine Marine Corps Tactical Palette & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tactical: {
+                            950: '#080B09',
+                            900: '#0B0F0C',
+                            850: '#131914',
+                            800: '#1C241E',
+                            700: '#2A362D',
+                            600: '#3C4D40',
+                        },
+                        brass: {
+                            600: '#9E7E3E',
+                            500: '#C5A059',
+                            400: '#D8B979',
+                            100: 'rgba(197, 160, 89, 0.12)',
+                        },
+                        crimson: {
+                            600: '#6E1D1D',
+                            500: '#8B2626',
+                            400: '#B53838',
+                            100: 'rgba(139, 38, 38, 0.18)',
+                        },
+                        bone: {
+                            100: '#EBF0EC',
+                            300: '#B8C4BA',
+                            500: '#8FA092',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'hud': '0 14px 36px -8px rgba(0, 0, 0, 0.75)',
+                        'brass-glow': '0 0 22px rgba(197, 160, 89, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Tactical CSS: Grid Overlays, Corner Brackets, Portrait HUD Scanlines, Chamfered Edges & Print Formatting -->
+    <style>
+        body {
+            background-color: #0B0F0C;
+            color: #EBF0EC;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(28, 36, 30, 0.65) 0%, transparent 72%),
+                linear-gradient(rgba(197, 160, 89, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(197, 160, 89, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Tactical HUD Corner Brackets */
+        .tactical-bracket {
+            position: relative;
+        }
+        .tactical-bracket::before,
+        .tactical-bracket::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 20;
+        }
+        .tactical-bracket::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #C5A059;
+            border-left: 2px solid #C5A059;
+        }
+        .tactical-bracket::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #C5A059;
+            border-right: 2px solid #C5A059;
+        }
+        .tactical-bracket:hover::before,
+        .tactical-bracket:hover::after {
+            width: 20px;
+            height: 20px;
+            border-color: #D8B979;
+        }
+
+        /* Portrait Frame Subtle Scanline Overlay */
+        .portrait-scanlines {
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(11, 15, 12, 0.22),
+                rgba(11, 15, 12, 0.22) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+        }
+
+        /* Chamfered Tactical Button / Badge Cut */
+        .chamfer-sm {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+
+        /* Navigation Underline Indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #C5A059;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Expandable Field Application Log */
+        .detail-panel {
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .detail-panel.open {
+            max-height: 280px;
+            opacity: 1;
+            margin-top: 0.85rem;
+        }
+
+        /* Segmented Tactical Bar Stripes */
+        .tactical-bar-fill {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(0, 0, 0, 0.22),
+                rgba(0, 0, 0, 0.22) 4px,
+                transparent 4px,
+                transparent 8px
+            );
+        }
+
+        /* Clean Dossier Print Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+            }
+            header, #skill-filters, #copy-email-btn, #portrait-controls, .no-print {
+                display: none !important;
+            }
+            .detail-panel {
+                max-height: none !important;
+                opacity: 1 !important;
+                margin-top: 0.5rem !important;
+            }
+            section, article, div {
+                border-color: #cccccc !important;
+                box-shadow: none !important;
+                color: #111111 !important;
+                background: transparent !important;
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1>this is my first web page publish test</h1>
+<body class="antialiased selection:bg-brass-500 selection:text-tactical-950">
+
+    <!-- COMMAND TOP BAR (STICKY NAVIGATION) -->
+    <header id="navbar" class="sticky top-0 z-50 bg-tactical-950/95 backdrop-blur-md border-b border-tactical-700">
+        <!-- Top Micro Telemetry Strip -->
+        <div class="bg-tactical-900 border-b border-tactical-800 px-4 sm:px-8 py-1.5 text-[11px] font-mono text-bone-300">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center space-x-3">
+                    <span class="inline-flex items-center space-x-1.5 text-brass-400 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>STATUS: ACTIVE DUTY // COMBAT READY</span>
+                    </span>
+                    <span class="hidden md:inline text-tactical-600">|</span>
+                    <span class="hidden md:inline text-brass-500 tracking-wider font-semibold">KARANGALAN &bull; KATUNGKULAN &bull; KABAYANIHAN</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="tactical-clock" class="text-bone-100 tracking-wider">ZULU 00:00:00Z // PHT 00:00</span>
+                    <span class="hidden sm:inline text-crimson-400 font-semibold">HQ PMC // FORT BONIFACIO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary Command Bar -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Philippine Marine Corps Sergeant Insignia & Name -->
+            <a href="#dossier" class="flex items-center space-x-3.5 group">
+                <div class="w-12 h-12 chamfer-sm bg-tactical-800 border-2 border-brass-500/70 flex items-center justify-center text-brass-500 group-hover:bg-brass-500 group-hover:text-tactical-950 transition-all">
+                    <!-- Sergeant Three Chevrons + Marine Anchor/Star Emblem SVG -->
+                    <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="14 2 15.5 5.2 19 5.7 16.5 8.1 17.1 11.6 14 9.9 10.9 11.6 11.5 8.1 9 5.7 12.5 5.2 14 2" fill="currentColor" stroke="none"/>
+                        <polyline points="6 14 14 19 22 14" stroke-linecap="square"/>
+                        <polyline points="6 18.5 14 23.5 22 18.5" stroke-linecap="square"/>
+                        <polyline points="6 23 14 28 22 23" stroke-linecap="square"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-display text-lg sm:text-2xl font-bold uppercase tracking-wider text-bone-100 leading-none">SGT GEORGE PIE PN(M)</span>
+                    </div>
+                    <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-brass-400 mt-1">Philippine Marine Corps // Force Recon &amp; Tactical Ops</span>
+                </div>
+            </a>
+
+            <!-- Desktop Tactical Links -->
+            <nav class="hidden lg:flex items-center space-x-7 font-display text-sm uppercase tracking-widest font-semibold text-bone-300">
+                <a href="#dossier" class="nav-link active hover:text-brass-400 transition-colors py-1" data-section="dossier">01. Dossier</a>
+                <a href="#skills" class="nav-link hover:text-brass-400 transition-colors py-1" data-section="skills">02. Arsenal</a>
+                <a href="#goals" class="nav-link hover:text-brass-400 transition-colors py-1" data-section="goals">03. Campaign Goals</a>
+                <a href="#comms" class="nav-link hover:text-brass-400 transition-colors py-1" data-section="comms">04. Comms</a>
+                <button id="print-dossier-btn" class="chamfer-sm px-4 py-2.5 bg-brass-500 text-tactical-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-brass-400 transition-all flex items-center space-x-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Print Dossier</span>
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Trigger -->
+            <button id="mobile-menu-btn" aria-label="Toggle Tactical Menu" class="lg:hidden p-2.5 border-2 border-tactical-700 bg-tactical-850 text-brass-400 hover:border-brass-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="square" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-tactical-900 border-b border-tactical-700 px-6 py-4 space-y-3 font-display uppercase tracking-wider text-sm">
+            <a href="#dossier" class="block py-2 text-brass-400 border-b border-tactical-800">01 // Service Dossier &amp; Portrait</a>
+            <a href="#skills" class="block py-2 text-bone-300 border-b border-tactical-800">02 // Tactical Arsenal</a>
+            <a href="#goals" class="block py-2 text-bone-300 border-b border-tactical-800">03 // Campaign Objectives</a>
+            <a href="#comms" class="block py-2 text-bone-300 border-b border-tactical-800">04 // Encrypted Comms</a>
+            <button onclick="window.print()" class="w-full py-2.5 bg-brass-500 text-tactical-950 font-mono text-xs font-bold uppercase tracking-widest">
+                Print Hardcopy Dossier
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 01: SERVICE DOSSIER & MILITARY PORTRAIT (HERO) -->
+        <section id="dossier" class="py-14 sm:py-20 border-b-2 border-tactical-700/80 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8">
+                
+                <!-- Doctrine Banner -->
+                <div class="mb-8 px-4 py-2.5 bg-tactical-850 border-2 border-tactical-700 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-brass-400 font-bold tracking-[0.2em] uppercase">DOCTRINE // KARANGALAN &bull; KATUNGKULAN &bull; KABAYANIHAN</span>
+                    <span class="text-bone-500">HONOR &bull; DUTY &bull; VALOR — PHILIPPINE MARINE CORPS</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                    
+                    <!-- Left Column (5 cols): DEDICATED MILITARY PORTRAIT / PHOTO FRAME -->
+                    <div class="lg:col-span-5 flex flex-col">
+                        <div class="tactical-bracket bg-tactical-850 border-2 border-tactical-700 p-4 sm:p-5 shadow-hud flex-1 flex flex-col justify-between">
+                            
+                            <!-- Portrait Top Telemetry Header -->
+                            <div class="flex items-center justify-between border-b border-tactical-700 pb-3 mb-4 font-mono text-[11px]">
+                                <span class="text-brass-400 font-bold tracking-wider">ID // SGT-GPIE-PNM</span>
+                                <span class="px-2 py-0.5 bg-crimson-100 border border-crimson-500/60 text-crimson-400 font-bold uppercase tracking-wider">
+                                    DOSSIER PHOTO // CLASSIFIED
+                                </span>
+                            </div>
+
+                            <!-- Portrait Image Viewport with Scanlines & Corner Reticles -->
+                            <div class="relative w-full aspect-[4/5] bg-tactical-950 border-2 border-tactical-700 overflow-hidden group">
+                                
+                                <!-- Default Tactical Silhouette & Philippine Marine Corps Sergeant Emblem SVG -->
+                                <div id="default-portrait-svg" class="w-full h-full flex flex-col items-center justify-between p-6 bg-gradient-to-b from-tactical-900 via-tactical-950 to-tactical-900 relative">
+                                    <!-- Top Grid Coordinates -->
+                                    <div class="w-full flex justify-between font-mono text-[10px] text-bone-500 z-10">
+                                        <span>RETICLE: 14.5243° N</span>
+                                        <span>121.0450° E</span>
+                                    </div>
+
+                                    <!-- Center Tactical Warrior Silhouette + Sergeant Chevrons & Insignia -->
+                                    <div class="relative flex flex-col items-center justify-center my-auto z-10">
+                                        <svg class="w-48 h-52 sm:w-52 sm:h-56 text-tactical-700" viewBox="0 0 220 240" fill="none">
+                                            <!-- Tactical Radar Ring -->
+                                            <circle cx="110" cy="105" r="88" stroke="#C5A059" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                            <circle cx="110" cy="105" r="68" stroke="#8B2626" stroke-opacity="0.35" stroke-width="1"/>
+                                            
+                                            <!-- Formal Military Officer / Marine Bust Silhouette -->
+                                            <path d="M110 42C92 42 79 56 79 74C79 88 87 100 99 104L94 114L62 126C48 131 40 144 40 159V195H180V159C180 144 172 131 158 126L126 114L121 104C133 100 141 88 141 74C141 56 128 42 110 42Z" fill="#18201A" stroke="#C5A059" stroke-opacity="0.55" stroke-width="2"/>
+                                            
+                                            <!-- Marine Tactical Cover / Peaked Cap Outline -->
+                                            <path d="M74 62C74 44 90 34 110 34C130 34 146 44 146 62L152 68H68L74 62Z" fill="#131914" stroke="#C5A059" stroke-width="1.8"/>
+                                            <rect x="72" y="65" width="76" height="5" fill="#8B2626"/>
+                                            <!-- Cap Emblem -->
+                                            <circle cx="110" cy="51" r="5" fill="#C5A059"/>
+
+                                            <!-- Collar Rank & Lapels -->
+                                            <path d="M94 114L110 146L126 114" stroke="#C5A059" stroke-width="1.8"/>
+                                            
+                                            <!-- Sergeant Three Chevrons Badge on Chest -->
+                                            <g transform="translate(92, 148)">
+                                                <polygon points="18,0 20.5,5 26,5.8 22,9.6 23,15 18,12.4 13,15 14,9.6 10,5.8 15.5,5" fill="#C5A059"/>
+                                                <polyline points="4,18 18,26 32,18" stroke="#C5A059" stroke-width="2.5" stroke-linecap="square"/>
+                                                <polyline points="4,24 18,32 32,24" stroke="#C5A059" stroke-width="2.5" stroke-linecap="square"/>
+                                                <polyline points="4,30 18,38 32,30" stroke="#C5A059" stroke-width="2.5" stroke-linecap="square"/>
+                                            </g>
+                                        </svg>
+
+                                        <!-- Insignia Nameplate inside Frame -->
+                                        <div class="mt-2 px-4 py-1.5 bg-tactical-900/95 border border-brass-500/70 text-center">
+                                            <span class="block font-display text-sm font-bold tracking-widest text-bone-100">SGT G. PIE // PN(M)</span>
+                                            <span class="block font-mono text-[10px] text-brass-400 tracking-wider">PHILIPPINE MARINE CORPS</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Frame Note -->
+                                    <div class="w-full text-center font-mono text-[10px] text-bone-500 z-10">
+                                        [AWAITING BIOMETRIC PORTRAIT UPLOAD]
+                                    </div>
+                                </div>
+
+                                <!-- Uploaded Custom Photo Image (Hidden until user uploads a photo) -->
+                                <img id="uploaded-portrait-img" src="" alt="Sgt George Pie PN(M) Official Military Portrait" class="hidden w-full h-full object-cover object-top" />
+
+                                <!-- HUD Scanlines & Crosshair Overlay -->
+                                <div class="portrait-scanlines absolute inset-0 pointer-events-none"></div>
+                                <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 bg-tactical-950/90 border border-brass-500/50 flex items-center justify-between font-mono text-[10px] pointer-events-none">
+                                    <span class="text-brass-400 font-bold">RANK: SERGEANT (E-5)</span>
+                                    <span class="text-emerald-400">VERIFIED // PN(M)</span>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Portrait Upload / Reset Controls -->
+                            <div id="portrait-controls" class="mt-4 pt-3 border-t border-tactical-700 flex flex-wrap items-center justify-between gap-2">
+                                <input type="file" id="portrait-file-input" accept="image/*" class="hidden" />
+                                <button id="upload-portrait-btn" type="button" class="flex-1 chamfer-sm px-3.5 py-2.5 bg-brass-500 text-tactical-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-brass-400 transition-all flex items-center justify-center space-x-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                    </svg>
+                                    <span>Upload / Update Portrait</span>
+                                </button>
+                                <button id="reset-portrait-btn" type="button" title="Restore Default Insignia Silhouette" class="hidden px-3 py-2.5 bg-tactical-900 border border-tactical-600 hover:border-crimson-500 text-bone-300 hover:text-crimson-400 font-mono text-xs uppercase transition-colors">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (7 cols): MISSION DIRECTIVE & TACTICAL READINESS METRICS HUD -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                        
+                        <!-- Service Identity & Executive Summary -->
+                        <div class="space-y-5">
+                            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 bg-tactical-850 border-l-4 border-crimson-500 font-mono text-xs text-brass-400 tracking-wider">
+                                <span class="font-bold text-bone-100">SGT GEORGE PIE // PN(M)</span>
+                                <span class="text-tactical-600">|</span>
+                                <span>FORCE RECON &amp; TACTICAL OPERATIONS</span>
+                            </div>
+
+                            <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100 leading-[1.08]">
+                                Disciplined Leadership. <span class="text-brass-500">Amphibious &amp; Technical Precision.</span>
+                            </h1>
+
+                            <p class="text-sm sm:text-base text-bone-300 leading-relaxed border-l-2 border-tactical-700 pl-4">
+                                Non-Commissioned Officer of the <strong class="text-bone-100 font-semibold">Philippine Marine Corps</strong> committed to the highest standards of <span class="text-brass-400">Karangalan (Honor), Katungkulan (Duty), and Kabayanihan (Valor)</span>. Proven track record leading small-unit tactical detachments, amphibious reconnaissance missions, and resilient tactical communications systems under high-tempo operational environments.
+                            </p>
+
+                            <!-- Primary Action Directives -->
+                            <div class="pt-1 flex flex-wrap items-center gap-3.5">
+                                <a href="#goals" class="chamfer-sm px-6 py-3.5 bg-brass-500 text-tactical-950 font-display text-sm font-bold uppercase tracking-widest hover:bg-brass-400 transition-all shadow-brass-glow">
+                                    Inspect Campaign Objectives
+                                </a>
+                                <button id="copy-email-btn" class="px-4 py-3.5 bg-tactical-850 text-bone-100 border-2 border-tactical-700 hover:border-brass-500 font-mono text-xs transition-all flex items-center space-x-2.5">
+                                    <span class="w-2 h-2 bg-crimson-500"></span>
+                                    <span id="copy-email-text">sgt.george.pie@marine.mil.ph</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-brass-400 border border-brass-500/40 px-1.5 py-0.5">COPY</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4-Point Tactical Readiness Metrics HUD -->
+                        <div class="tactical-bracket bg-tactical-850/95 border-2 border-tactical-700 p-5 sm:p-6 shadow-hud">
+                            <div class="flex items-center justify-between border-b border-tactical-700 pb-3 mb-4">
+                                <div>
+                                    <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-brass-400">SERVICE RECORD // HUD-01</span>
+                                    <h2 class="font-display text-lg sm:text-xl font-bold uppercase tracking-wider text-bone-100">Tactical Readiness Telemetry</h2>
+                                </div>
+                                <span class="px-2.5 py-1 bg-brass-100 border border-brass-500/50 text-brass-400 font-mono text-[11px] font-bold uppercase">
+                                    PN(M) VERIFIED
+                                </span>
+                            </div>
+
+                            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono">
+                                <div class="bg-tactical-900 p-3.5 border border-tactical-700 flex items-center justify-between">
+                                    <div>
+                                        <dt class="text-[10px] uppercase tracking-wider text-bone-500">Years of Active Service</dt>
+                                        <dd class="text-sm font-bold text-bone-100 mt-0.5">8+ YEARS FLEET MARINE</dd>
+                                    </div>
+                                    <span class="text-brass-500 font-bold text-lg">08Y+</span>
+                                </div>
+
+                                <div class="bg-tactical-900 p-3.5 border border-tactical-700 flex items-center justify-between">
+                                    <div>
+                                        <dt class="text-[10px] uppercase tracking-wider text-bone-500">Operations Executed</dt>
+                                        <dd class="text-sm font-bold text-bone-100 mt-0.5">45+ FIELD &amp; AMPHIB OPS</dd>
+                                    </div>
+                                    <span class="text-emerald-400 font-bold text-lg">100%</span>
+                                </div>
+
+                                <div class="bg-tactical-900 p-3.5 border border-tactical-700 flex items-center justify-between">
+                                    <div>
+                                        <dt class="text-[10px] uppercase tracking-wider text-bone-500">Combat &amp; Tech Readiness</dt>
+                                        <dd class="text-sm font-bold text-bone-100 mt-0.5">98.5% QUALIFICATION SCORE</dd>
+                                    </div>
+                                    <span class="text-brass-400 text-xs border border-brass-500/40 px-2 py-0.5">EXPERT</span>
+                                </div>
+
+                                <div class="bg-tactical-900 p-3.5 border border-tactical-700 flex items-center justify-between">
+                                    <div>
+                                        <dt class="text-[10px] uppercase tracking-wider text-bone-500">Leadership Commendations</dt>
+                                        <dd class="text-sm font-bold text-bone-100 mt-0.5">MERITORIOUS &amp; UNIT CITATIONS</dd>
+                                    </div>
+                                    <span class="text-crimson-400 font-bold text-sm">6X MEDALS</span>
+                                </div>
+                            </dl>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: TACTICAL ARSENAL (CORE SKILLS & CAPABILITIES) -->
+        <section id="skills" class="py-20 sm:py-24 border-b-2 border-tactical-700/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8">
+                
+                <!-- Header & Tactical Filter Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <div class="flex items-center space-x-2 font-mono text-xs uppercase tracking-[0.2em] text-brass-500 mb-2">
+                            <span>SEC-02</span>
+                            <span>//</span>
+                            <span>NCO COMBAT PROFICIENCIES &amp; TECHNICAL ARSENAL</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-bone-100">
+                            Tactical Arsenal &amp; Core Capabilities
+                        </h2>
+                        <p class="text-bone-300 text-sm sm:text-base mt-2 max-w-xl">
+                            Filter capabilities by operational domain or select any module to inspect verified <strong class="text-bone-100">Field Application Logs</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Domain Filter Controls -->
+                    <div id="skill-filters" class="inline-flex flex-wrap gap-1.5 bg-tactical-850 p-1.5 border-2 border-tactical-700 self-start">
+                        <button data-filter="all" class="filter-btn active px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-brass-500 text-tactical-950 transition-all">
+                            All Systems
+                        </button>
+                        <button data-filter="command" class="filter-btn px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-bone-300 hover:text-brass-400 transition-all">
+                            Command &amp; Leadership
+                        </button>
+                        <button data-filter="tactical" class="filter-btn px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-bone-300 hover:text-brass-400 transition-all">
+                            Tactical &amp; Field Ops
+                        </button>
+                        <button data-filter="technical" class="filter-btn px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-bone-300 hover:text-brass-400 transition-all">
+                            Technical &amp; Comms Systems
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tactical Dossier Grid (6 Competency Cards) -->
+                <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Module 1 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="command">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-crimson-100 text-crimson-400 border border-crimson-500/40 uppercase font-semibold">Command &amp; Leadership</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            Small-Unit Squad &amp; Platoon Command
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Directing Marine rifle squads and reconnaissance detachments in high-stress littoral, jungle, and urban operational theaters.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">COMBAT READY // 97%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-brass-500 tactical-bar-fill" style="width: 97%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-crimson-500">
+                            <strong class="text-crimson-400 block mb-1 uppercase">Field Application Log // 01:</strong>
+                            Led 14-Marine Force Recon team across 20+ archipelagic patrols with zero mission-abort incidents and 100% personnel accountability.
+                        </div>
+                    </article>
+
+                    <!-- Module 2 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="tactical">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-brass-100 text-brass-400 border border-brass-500/40 uppercase font-semibold">Tactical &amp; Field Ops</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            Amphibious Reconnaissance &amp; Insertion
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Executing clandestine coastal hydrographic surveys, beachhead reconnaissance, and over-the-horizon maritime insertions.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">VETERAN // 95%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-crimson-500 tactical-bar-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-brass-500">
+                            <strong class="text-brass-400 block mb-1 uppercase">Field Application Log // 02:</strong>
+                            Spearheaded pre-landing intelligence gathering for Balikatan bilateral exercises, delivering real-time surf and terrain telemetry.
+                        </div>
+                    </article>
+
+                    <!-- Module 3 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="technical">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-tactical-700/70 text-bone-100 border border-tactical-600 uppercase font-semibold">Technical &amp; Comms Systems</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            Encrypted C4ISR &amp; Tactical Comms
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Deploying frequency-hopping HF/VHF/UHF radio nets, SATCOM uplinks, and digital battlefield situational awareness tools.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">SPECIALIST // 94%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-brass-500 tactical-bar-fill" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-brass-500">
+                            <strong class="text-brass-400 block mb-1 uppercase">Field Application Log // 03:</strong>
+                            Maintained 99.8% encrypted comms uptime across dispersed island detachments using burst-transmission and relay protocols.
+                        </div>
+                    </article>
+
+                    <!-- Module 4 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="tactical">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-brass-100 text-brass-400 border border-brass-500/40 uppercase font-semibold">Tactical &amp; Field Ops</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            Combat Marksmanship &amp; Close Quarters
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Precision engagement across variable ranges, CQB room-clearing choreography, and live-fire range safety supervision.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">MARKSMAN // 96%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-crimson-500 tactical-bar-fill" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-crimson-500">
+                            <strong class="text-crimson-400 block mb-1 uppercase">Field Application Log // 04:</strong>
+                            Designated Unit Marksmanship Instructor; elevated battalion rifle qualification pass rates by 24% over two training cycles.
+                        </div>
+                    </article>
+
+                    <!-- Module 5 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="technical">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-tactical-700/70 text-bone-100 border border-tactical-600 uppercase font-semibold">Technical &amp; Comms Systems</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            Geospatial Intelligence &amp; UAV Recon
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Operating tactical unmanned aerial systems (UAS), GIS terrain mapping, and night-vision/thermal target acquisition.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">SPECIALIST // 91%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-brass-500 tactical-bar-fill" style="width: 91%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-brass-500">
+                            <strong class="text-brass-400 block mb-1 uppercase">Field Application Log // 05:</strong>
+                            Integrated drone ISR feeds with ground grid overlays, cutting target identification latency by 40% during joint maneuvers.
+                        </div>
+                    </article>
+
+                    <!-- Module 6 -->
+                    <article class="skill-card tactical-bracket group bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500/70 p-6 shadow-hud transition-all cursor-pointer" data-category="command">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="px-2 py-0.5 bg-crimson-100 text-crimson-400 border border-crimson-500/40 uppercase font-semibold">Command &amp; Leadership</span>
+                            <span class="text-bone-500 group-hover:text-brass-400 transition-colors toggle-indicator">[+ LOG]</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone-100 mt-4">
+                            HADR Crisis Response &amp; NCO Mentorship
+                        </h3>
+                        <p class="text-sm text-bone-300 mt-2 leading-relaxed">
+                            Rapid Humanitarian Assistance &amp; Disaster Response (HADR) mobilization alongside rigorous junior Marine NCO development.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-tactical-700/80 font-mono">
+                            <div class="flex justify-between text-[11px] mb-1.5">
+                                <span class="text-bone-500">QUALIFICATION</span>
+                                <span class="text-brass-400 font-bold">COMBAT READY // 95%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-tactical-950 border border-tactical-700 p-[1px]">
+                                <div class="h-full bg-brass-500 tactical-bar-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-panel font-mono text-xs text-bone-300 bg-tactical-900 p-3.5 border-l-2 border-crimson-500">
+                            <strong class="text-crimson-400 block mb-1 uppercase">Field Application Log // 06:</strong>
+                            Commanded amphibious relief logistics during Category-5 typhoon response, evacuating 450+ civilians in isolated coastal barangays.
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: CAMPAIGN OBJECTIVES (STRATEGIC CAREER GOALS) -->
+        <section id="goals" class="py-20 sm:py-24 bg-tactical-950/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8">
+                
+                <div class="max-w-2xl mb-12">
+                    <div class="flex items-center space-x-2 font-mono text-xs uppercase tracking-[0.2em] text-brass-500 mb-2">
+                        <span>SEC-03</span>
+                        <span>//</span>
+                        <span>STRATEGIC TRAJECTORY &amp; CAREER CAMPAIGN</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-bone-100">
+                        Campaign Objectives &amp; Career Roadmap
+                    </h2>
+                    <p class="text-bone-300 text-sm sm:text-base mt-2 leading-relaxed">
+                        A disciplined three-phase progression for <strong class="text-bone-100">Sgt George Pie PN(M)</strong>—click any milestone card to toggle operational readiness verification.
+                    </p>
+                </div>
+
+                <!-- Interactive Campaign Phase Selector -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Selector Column -->
+                    <div class="lg:col-span-4 space-y-3" role="tablist" aria-label="Campaign Phases">
+                        <button class="goal-tab active w-full text-left p-5 border-2 border-brass-500 bg-tactical-800 text-bone-100 transition-all shadow-hud" data-horizon="phase1">
+                            <span class="block font-mono text-[11px] uppercase tracking-[0.15em] text-brass-400 font-bold">
+                                PHASE I // IMMEDIATE DEPLOYMENT [0&ndash;12 MOS]
+                            </span>
+                            <span class="block font-display text-xl font-bold uppercase tracking-wide mt-1">
+                                Platoon/Squad Tactical Excellence &amp; Systems Integration
+                            </span>
+                        </button>
+
+                        <button class="goal-tab w-full text-left p-5 border-2 border-tactical-700 bg-tactical-850 text-bone-300 hover:border-brass-500/50 transition-all" data-horizon="phase2">
+                            <span class="block font-mono text-[11px] uppercase tracking-[0.15em] text-bone-500 font-bold">
+                                PHASE II // OPERATIONAL COMMAND [1&ndash;3 YRS]
+                            </span>
+                            <span class="block font-display text-xl font-bold uppercase tracking-wide mt-1">
+                                Staff Sergeant &amp; Joint Amphibious Operations
+                            </span>
+                        </button>
+
+                        <button class="goal-tab w-full text-left p-5 border-2 border-tactical-700 bg-tactical-850 text-bone-300 hover:border-brass-500/50 transition-all" data-horizon="phase3">
+                            <span class="block font-mono text-[11px] uppercase tracking-[0.15em] text-bone-500 font-bold">
+                                PHASE III // STRATEGIC DOCTRINE [3&ndash;5+ YRS]
+                            </span>
+                            <span class="block font-display text-xl font-bold uppercase tracking-wide mt-1">
+                                Force Modernization, Mentor &amp; Doctrine Development
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Right Detailed Phase Briefing Panel -->
+                    <div class="lg:col-span-8 tactical-bracket bg-tactical-850 border-2 border-tactical-700 p-7 sm:p-10 shadow-hud">
+                        
+                        <!-- Phase 1 Briefing -->
+                        <div id="horizon-phase1" class="horizon-content space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-tactical-700 pb-5">
+                                <div>
+                                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brass-400">DIRECTIVE 2026&ndash;2027 // ACTIVE</span>
+                                    <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-bone-100 mt-1">
+                                        Platoon Tactical Excellence &amp; C4ISR Integration
+                                    </h3>
+                                </div>
+                                <span class="px-3 py-1 bg-crimson-500 text-bone-100 font-mono text-xs font-bold uppercase tracking-wider">
+                                    PRIORITY ALPHA
+                                </span>
+                            </div>
+
+                            <p class="text-bone-300 text-sm sm:text-base leading-relaxed">
+                                Elevate platoon-level reconnaissance lethality and digital battlefield integration across coastal defense sectors while preparing junior Marines for advanced tactical specializations.
+                            </p>
+
+                            <!-- Interactive Milestone Checklist -->
+                            <div class="space-y-3 pt-1">
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="true">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-brass-500 text-tactical-950 font-mono text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Digital Battlefield Telemetry Rollout</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Deploy encrypted tactical mapping and UAV recon relay SOPs across all reconnaissance fireteams.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-emerald-950 text-emerald-400 border border-emerald-500/40 shrink-0 uppercase">VERIFIED</span>
+                                </div>
+
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="false">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-tactical-700 text-bone-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Advanced Marine NCO Leadership Course</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Complete top-honors graduation in Advanced Non-Commissioned Officer tactical planning and joint fires coordination.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-brass-400 border border-brass-500/40 shrink-0 uppercase">IN PROGRESS</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-tactical-700 flex flex-wrap justify-between gap-4 font-mono text-xs text-bone-500">
+                                <span>TARGET KPI: 100% SQUAD QUALIFICATION // ZERO COMMS DROP</span>
+                                <span class="text-brass-400">STATUS: ACTIVE EXECUTION</span>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 Briefing -->
+                        <div id="horizon-phase2" class="horizon-content hidden space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-tactical-700 pb-5">
+                                <div>
+                                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brass-400">DIRECTIVE 2027&ndash;2029 // STAGED</span>
+                                    <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-bone-100 mt-1">
+                                        Staff Sergeant &amp; Joint Amphibious Operations
+                                    </h3>
+                                </div>
+                                <span class="px-3 py-1 bg-brass-100 border border-brass-500/50 text-brass-400 font-mono text-xs font-bold uppercase tracking-wider">
+                                    PHASE II STAGED
+                                </span>
+                            </div>
+
+                            <p class="text-bone-300 text-sm sm:text-base leading-relaxed">
+                                Advance to Staff Sergeant (SSgt) serving as Platoon Sergeant and Operations NCO—coordinating multi-platoon amphibious landings and bilateral allied interoperability exercises.
+                            </p>
+
+                            <div class="space-y-3 pt-1">
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="false">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-tactical-700 text-bone-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Platoon Sergeant &amp; Battalion Ops Command</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Assume senior enlisted operational stewardship for 35+ Marines across archipelagic rapid-deployment task forces.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-bone-300 border border-tactical-600 shrink-0 uppercase">STAGED</span>
+                                </div>
+
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="false">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-tactical-700 text-bone-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Bilateral Joint Littoral Exercises</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Lead combined amphibious reconnaissance planning with allied Marine expeditionary units.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-bone-300 border border-tactical-600 shrink-0 uppercase">STAGED</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-tactical-700 flex flex-wrap justify-between gap-4 font-mono text-xs text-bone-500">
+                                <span>TARGET KPI: SSGT PROMOTION // JOINT OPS CERTIFICATION</span>
+                                <span class="text-brass-400">STATUS: PREPARATORY</span>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 Briefing -->
+                        <div id="horizon-phase3" class="horizon-content hidden space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-tactical-700 pb-5">
+                                <div>
+                                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brass-400">DIRECTIVE 2030+ // LONG-RANGE</span>
+                                    <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-bone-100 mt-1">
+                                        Force Modernization, Mentor &amp; Doctrine Development
+                                    </h3>
+                                </div>
+                                <span class="px-3 py-1 bg-tactical-700 text-bone-100 font-mono text-xs font-bold uppercase tracking-wider">
+                                    STRATEGIC HORIZON
+                                </span>
+                            </div>
+
+                            <p class="text-bone-300 text-sm sm:text-base leading-relaxed">
+                                Shape the next generation of the Philippine Marine Corps as a Senior Enlisted Advisor and Force Modernization Specialist—authoring modern archipelagic defense doctrine and autonomous recon standards.
+                            </p>
+
+                            <div class="space-y-3 pt-1">
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="false">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-tactical-700 text-bone-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Archipelagic Defense Doctrine Authorship</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Co-author updated Marine Corps tactical field manuals integrating unmanned maritime/aerial recon assets.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-bone-300 border border-tactical-600 shrink-0 uppercase">LONG-RANGE</span>
+                                </div>
+
+                                <div class="milestone-item cursor-pointer bg-tactical-900 hover:bg-tactical-900/70 p-4 border border-tactical-700 hover:border-brass-500/60 flex items-start justify-between gap-4 transition-colors" data-completed="false">
+                                    <div class="flex items-start space-x-3.5">
+                                        <span class="milestone-badge mt-0.5 w-6 h-6 bg-tactical-700 text-bone-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-bone-100">Marine Corps Training Command Mentorship</h4>
+                                            <p class="text-xs sm:text-sm text-bone-300 mt-1">Serve as Chief Instructor developing future NCO leaders in honor, duty, valor, and modern tactical systems.</p>
+                                        </div>
+                                    </div>
+                                    <span class="milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-bone-300 border border-tactical-600 shrink-0 uppercase">LONG-RANGE</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-tactical-700 flex flex-wrap justify-between gap-4 font-mono text-xs text-bone-500">
+                                <span>TARGET KPI: SENIOR NCO ADVISOR // DOCTRINE PUBLICATION</span>
+                                <span class="text-brass-400">STATUS: STRATEGIC LOCK</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION 04: SECURE COMMS & DISPATCH FOOTER -->
+    <footer id="comms" class="bg-tactical-950 border-t-2 border-tactical-700 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8">
+            <div class="tactical-bracket bg-tactical-900 border-2 border-tactical-700 p-8 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="inline-flex items-center space-x-2 font-mono text-xs text-crimson-400 font-bold uppercase tracking-widest">
+                            <span class="w-2 h-2 bg-crimson-500 animate-ping"></span>
+                            <span>SEC-04 // ENCRYPTED DISPATCH CHANNEL OPEN</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-bone-100">
+                            Sgt George Pie PN(M) — Direct Command Comms
+                        </h2>
+                        <p class="text-bone-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                            Available for official taskings, joint tactical coordination, leadership briefings, and defense systems consultation. Transmit direct dispatch or copy encrypted handle below.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-3">
+                        <a href="mailto:sgt.george.pie@marine.mil.ph" class="chamfer-sm text-center px-7 py-4 bg-brass-500 text-tactical-950 font-display text-sm font-bold uppercase tracking-widest hover:bg-brass-400 transition-colors">
+                            Transmit Direct Dispatch
+                        </a>
+                        <button id="footer-copy-btn" class="px-5 py-3 bg-tactical-850 border-2 border-tactical-700 hover:border-brass-500 font-mono text-xs text-bone-300 transition-colors">
+                            COPY HANDLE: sgt.george.pie@marine.mil.ph
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-tactical-800 flex flex-col sm:flex-row items-center justify-between font-mono text-xs text-bone-500 gap-4">
+                <p>&copy; <span id="current-year"></span> SGT GEORGE PIE PN(M) // PHILIPPINE MARINE CORPS. KARANGALAN &bull; KATUNGKULAN &bull; KABAYANIHAN.</p>
+                <div class="flex items-center space-x-6 uppercase">
+                    <a href="#dossier" class="hover:text-brass-400 transition-colors">01. Dossier</a>
+                    <a href="#skills" class="hover:text-brass-400 transition-colors">02. Arsenal</a>
+                    <a href="#goals" class="hover:text-brass-400 transition-colors">03. Campaign</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tactical HUD Toast Confirmation -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-tactical-900 text-bone-100 px-5 py-3.5 border-l-4 border-brass-500 border border-tactical-700 shadow-hud flex items-center space-x-3 font-mono text-xs">
+            <span class="w-2 h-2 bg-emerald-400"></span>
+            <span id="toast-message" class="uppercase tracking-wider">COMMS HANDLE COPIED TO CLIPBOARD.</span>
+        </div>
+    </div>
+
+    <!-- Tactical Command JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Helper: Show Tactical Toast Notification
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(message) {
+                if (!toast || !toastMsg) return;
+                toastMsg.textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3200);
+            }
+
+            // 1. Live Zulu (UTC) & Philippine Standard Time (PHT / UTC+8) Dual Clock
+            const clockEl = document.getElementById('tactical-clock');
+            function updateTacticalClock() {
+                const now = new Date();
+                const utcHours = String(now.getUTCHours()).padStart(2, '0');
+                const utcMins = String(now.getUTCMinutes()).padStart(2, '0');
+                const utcSecs = String(now.getUTCSeconds()).padStart(2, '0');
+                
+                // Calculate PHT (UTC + 8 hours)
+                const phtDate = new Date(now.getTime() + (8 * 60 * 60 * 1000));
+                const phtHours = String(phtDate.getUTCHours()).padStart(2, '0');
+                const phtMins = String(phtDate.getUTCMinutes()).padStart(2, '0');
+                
+                if (clockEl) {
+                    clockEl.textContent = `ZULU ${utcHours}:${utcMins}:${utcSecs}Z // PHT ${phtHours}:${phtMins}`;
+                }
+            }
+            updateTacticalClock();
+            setInterval(updateTacticalClock, 1000);
+
+            // 2. Interactive Military Portrait Uploader with localStorage Persistence
+            const STORAGE_KEY = 'sgt_george_pie_pnm_portrait_v1';
+            const uploadBtn = document.getElementById('upload-portrait-btn');
+            const resetBtn = document.getElementById('reset-portrait-btn');
+            const fileInput = document.getElementById('portrait-file-input');
+            const defaultSvg = document.getElementById('default-portrait-svg');
+            const portraitImg = document.getElementById('uploaded-portrait-img');
+
+            function applyPortraitDataUrl(dataUrl) {
+                if (!dataUrl) {
+                    portraitImg.src = '';
+                    portraitImg.classList.add('hidden');
+                    defaultSvg.classList.remove('hidden');
+                    resetBtn.classList.add('hidden');
+                } else {
+                    portraitImg.src = dataUrl;
+                    portraitImg.classList.remove('hidden');
+                    defaultSvg.classList.add('hidden');
+                    resetBtn.classList.remove('hidden');
+                }
+            }
+
+            // Load saved portrait if available
+            try {
+                const savedPortrait = localStorage.getItem(STORAGE_KEY);
+                if (savedPortrait) {
+                    applyPortraitDataUrl(savedPortrait);
+                }
+            } catch (e) {
+                // Ignore storage access errors in restricted environments
+            }
+
+            if (uploadBtn && fileInput) {
+                uploadBtn.addEventListener('click', () => fileInput.click());
+
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+
+                    if (!file.type.startsWith('image/')) {
+                        showToast('ERROR: PLEASE SELECT A VALID IMAGE FILE.');
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const result = e.target.result;
+                        applyPortraitDataUrl(result);
+                        try {
+                            localStorage.setItem(STORAGE_KEY, result);
+                        } catch (err) {
+                            // If image is too large for localStorage, preview still works in current session
+                        }
+                        showToast('DOSSIER PORTRAIT UPDATED & VERIFIED.');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    applyPortraitDataUrl(null);
+                    fileInput.value = '';
+                    try {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } catch (e) {}
+                    showToast('PORTRAIT RESTORED TO PN(M) INSIGNIA DEFAULT.');
+                });
+            }
+
+            // 3. Current Year in Footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 4. Print Dossier Button
+            const printBtn = document.getElementById('print-dossier-btn');
+            if (printBtn) {
+                printBtn.addEventListener('click', () => window.print());
+            }
+
+            // 5. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 6. Active Section ScrollSpy
+            const sections = document.querySelectorAll('section[id], footer[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active', 'text-brass-400');
+                            if (link.getAttribute('data-section') === id) {
+                                link.classList.add('active', 'text-brass-400');
+                            }
+                        });
+                    }
+                });
+            }, { root: null, rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+            sections.forEach(section => sectionObserver.observe(section));
+
+            // 7. Arsenal / Skills Tactical Domain Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-brass-500', 'text-tactical-950');
+                        b.classList.add('text-bone-300');
+                    });
+                    btn.classList.add('active', 'bg-brass-500', 'text-tactical-950');
+                    btn.classList.remove('text-bone-300');
+
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        card.style.display = (filter === 'all' || category === filter) ? 'block' : 'none';
+                    });
+                });
+            });
+
+            // 8. Expandable Field Application Logs on Skill Cards
+            skillCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const panel = card.querySelector('.detail-panel');
+                    const indicator = card.querySelector('.toggle-indicator');
+                    const isOpen = panel.classList.contains('open');
+
+                    panel.classList.toggle('open');
+                    indicator.textContent = isOpen ? '[+ LOG]' : '[- CLOSE]';
+                });
+            });
+
+            // 9. Campaign Objectives Phase Switcher & Interactive Milestone Toggles
+            const goalTabs = document.querySelectorAll('.goal-tab');
+            const horizonContents = document.querySelectorAll('.horizon-content');
+
+            goalTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetHorizon = tab.getAttribute('data-horizon');
+
+                    goalTabs.forEach(t => {
+                        t.classList.remove('active', 'border-brass-500', 'bg-tactical-800', 'text-bone-100', 'shadow-hud');
+                        t.classList.add('border-tactical-700', 'bg-tactical-850', 'text-bone-300');
+                        const subtitle = t.querySelector('span:first-child');
+                        subtitle.classList.remove('text-brass-400');
+                        subtitle.classList.add('text-bone-500');
+                    });
+
+                    tab.classList.add('active', 'border-brass-500', 'bg-tactical-800', 'text-bone-100', 'shadow-hud');
+                    tab.classList.remove('border-tactical-700', 'bg-tactical-850', 'text-bone-300');
+                    const activeSubtitle = tab.querySelector('span:first-child');
+                    activeSubtitle.classList.remove('text-bone-500');
+                    activeSubtitle.classList.add('text-brass-400');
+
+                    horizonContents.forEach(content => content.classList.add('hidden'));
+                    const targetEl = document.getElementById(`horizon-${targetHorizon}`);
+                    if (targetEl) targetEl.classList.remove('hidden');
+                });
+            });
+
+            // Interactive Milestone Completion Toggle
+            document.querySelectorAll('.milestone-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const isCompleted = item.getAttribute('data-completed') === 'true';
+                    const nextState = !isCompleted;
+                    item.setAttribute('data-completed', String(nextState));
+
+                    const badge = item.querySelector('.milestone-badge');
+                    const statusTag = item.querySelector('.milestone-status');
+
+                    if (nextState) {
+                        badge.classList.remove('bg-tactical-700', 'text-bone-100');
+                        badge.classList.add('bg-brass-500', 'text-tactical-950');
+                        statusTag.textContent = 'VERIFIED';
+                        statusTag.className = 'milestone-status font-mono text-[10px] px-2 py-1 bg-emerald-950 text-emerald-400 border border-emerald-500/40 shrink-0 uppercase';
+                        showToast('MILESTONE MARKED AS VERIFIED.');
+                    } else {
+                        badge.classList.add('bg-tactical-700', 'text-bone-100');
+                        badge.classList.remove('bg-brass-500', 'text-tactical-950');
+                        statusTag.textContent = 'IN PROGRESS';
+                        statusTag.className = 'milestone-status font-mono text-[10px] px-2 py-1 bg-tactical-800 text-brass-400 border border-brass-500/40 shrink-0 uppercase';
+                        showToast('MILESTONE STATUS UPDATED TO IN PROGRESS.');
+                    }
+                });
+            });
+
+            // 10. One-Click Email Copy with Tactical Toast Confirmation
+            const emailAddress = 'sgt.george.pie@marine.mil.ph';
+
+            function copyCommsCoordinates() {
+                const tempInput = document.createElement('input');
+                tempInput.value = emailAddress;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast('COMMS HANDLE COPIED TO CLIPBOARD.');
+            }
+
+            const heroCopyBtn = document.getElementById('copy-email-btn');
+            const footerCopyBtn = document.getElementById('footer-copy-btn');
+            if (heroCopyBtn) heroCopyBtn.addEventListener('click', copyCommsCoordinates);
+            if (footerCopyBtn) footerCopyBtn.addEventListener('click', copyCommsCoordinates);
+        });
+    </script>
 </body>
 </html>
